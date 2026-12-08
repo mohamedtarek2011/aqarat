@@ -1,0 +1,16 @@
+RewriteEngine On
+
+# إذا الملف موجود فعلاً (css, js, images) توقف
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Clean URLs for properties
+RewriteRule ^property/([a-z0-9-]+)/?$ property.php?slug=$1 [L,QSA]
+
+# Clean URLs for properties listing with filters
+RewriteRule ^properties/([a-z-]+)/?$ properties.php?type=$1 [L,QSA]
+RewriteRule ^properties/([a-z-]+)/([a-z-]+)/?$ properties.php?type=$1&city=$2 [L,QSA]
+
+# حول الباقي إلى index.php
+RewriteRule ^ index.php [L,QSA]

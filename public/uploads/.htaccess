@@ -1,0 +1,36 @@
+# Prevent execution of PHP and other server-side scripts in uploads directory
+# Aqarat Real Estate - Secure Uploads
+
+# Disable PHP engine
+php_flag engine off
+
+# Disable CGI
+Options -ExecCGI
+Options -Indexes
+
+# Remove handlers for potentially dangerous extensions
+RemoveHandler .php .php3 .php4 .php5 .phtml .pl .py .cgi .asp .aspx
+RemoveType .php .php3 .php4 .php5 .phtml .pl .py .cgi .asp .aspx
+
+# Set default handler for all files
+SetHandler default-handler
+
+# Deny access to all files by default, allow only images
+<FilesMatch "\.(jpg|jpeg|png|webp|gif)$">
+    Allow from all
+</FilesMatch>
+
+<FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|cgi|asp|aspx|sh|exe|bat|com|dll|sys)$">
+    Deny from all
+</FilesMatch>
+
+# Prevent MIME type sniffing
+Header always set X-Content-Type-Options "nosniff"
+
+# Content Security Policy for uploaded files
+Header always set Content-Security-Policy "default-src 'none';"
+
+# Deny access to .htaccess itself
+<Files .htaccess>
+    Deny from all
+</Files>

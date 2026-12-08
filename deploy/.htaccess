@@ -1,0 +1,16 @@
+RewriteEngine On
+RewriteBase /
+
+# Test: add a header to confirm .htaccess is being read
+Header set X-HTAccess-Read "true"
+
+# منع الحلقة: إذا الطلب يبدأ بـ public/ توقف
+RewriteRule ^public/ - [L]
+
+# إذا الملف موجود فعلاً (css, js, images, files) توقف - استخدم المسار المطلق
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -f [OR]
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -d
+RewriteRule ^ - [L]
+
+# حول الباقي إلى public/
+RewriteRule ^(.*)$ public/$1 [L,QSA]

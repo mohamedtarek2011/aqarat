@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" width="120" height="40">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D4A843"/>
+      <stop offset="50%" style="stop-color:#F4D58E"/>
+      <stop offset="100%" style="stop-color:#D4A843"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Gold accent bar -->
+  <rect x="0" y="34" width="120" height="6" fill="#D4A843"/>
+
+  <!-- Arabic Text - أركان العقارية -->
+  <text x="60" y="30" font-family="Cairo, Arial, sans-serif" font-size="20" font-weight="700" fill="#000000" text-anchor="middle" letter-spacing="1">أركان العقارية</text>
+
+  <!-- Subtle divider -->
+  <line x1="20" y1="25" x2="100" y2="25" stroke="#D4A843" stroke-width="1.5"/>
+</svg>
